@@ -1,0 +1,234 @@
+---
+import { siteConfig } from "../config";
+const hasAchievements = siteConfig.achievements && siteConfig.achievements.length > 0;
+---
+
+{
+  hasAchievements && (
+    <section id="achievements" class="p-8 sm:p-12 md:p-16 lg:p-24 bg-[#0a0d16]/30 border-t border-b border-white/[0.04]">
+      <div class="max-w-6xl mx-auto">
+        <!-- Stacked Centered Title -->
+        <div class="flex flex-col items-center text-center mb-16 reveal">
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+            Achievements
+          </h2>
+          <div
+            class="w-[80px] h-[4px] mt-4 rounded-full"
+            style={`background-color: ${siteConfig.accentColor}`}
+          />
+          <p class="text-sm sm:text-base text-gray-400 mt-4 max-w-md leading-relaxed">
+            Certifications, awards, and milestones achieved throughout my academic and professional journey.
+          </p>
+        </div>
+
+        <!-- Achievements Grid (Full Width) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {siteConfig.achievements.map((item, index) => (
+            <div class={`group relative reveal delay-${(index % 4) * 100 + 100} flex flex-col justify-between p-6 bg-white/[0.02] rounded-2xl border border-white/[0.08] overflow-hidden transition-all duration-300 hover:bg-white/[0.05] hover:shadow-2xl hover:border-white/[0.18] hover:-translate-y-1`}>
+              <div class="shimmer-overlay" />
+              <!-- Decorative Accent Glow on Hover -->
+              <div 
+                class="absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10 blur-xl"
+                style={`background: radial-gradient(circle at 10% 10%, ${siteConfig.accentColor}10, transparent 60%)`}
+              />
+
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span 
+                    class="px-2.5 py-1 text-xs font-mono font-bold rounded-md uppercase"
+                    style={{ color: siteConfig.accentColor, backgroundColor: `${siteConfig.accentColor}15` }}
+                  >
+                    {item.date}
+                  </span>
+                  
+                  <!-- Certificate Icon -->
+                  <svg 
+                    class="w-5 h-5 text-gray-400 group-hover:text-[var(--accent-color)] transition-colors duration-300"
+                    style={`--accent-color: ${siteConfig.accentColor}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    stroke-width="2" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                  </svg>
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-white group-hover:text-[var(--accent-color)] transition-colors" style={`--accent-color: ${siteConfig.accentColor}`}>
+                    {item.title}
+                  </h3>
+                  <p class="text-sm font-semibold text-gray-500 mt-0.5">
+                    {item.issuer}
+                  </p>
+                </div>
+
+                <p class="text-sm leading-relaxed text-gray-400">
+                  {item.description}
+                </p>
+              </div>
+
+              <div class="pt-6">
+                <button
+                  class="view-cert-btn w-full inline-flex items-center justify-center px-4 py-2.5 bg-white/10 hover:bg-[var(--accent-color)] text-white rounded-xl text-sm font-semibold border border-white/[0.05] hover:border-transparent transition-all duration-300 shadow-sm"
+                  style={`--accent-color: ${siteConfig.accentColor}`}
+                  data-id={item.id}
+                  data-title={item.title}
+                  data-issuer={item.issuer}
+                  data-date={item.date}
+                  data-desc={item.description}
+                  data-img={item.image}
+                >
+                  <span>View Certificate</span>
+                  <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Lightbox Modal Dialog (Dark theme glassmorphism) -->
+      <dialog
+        id="cert-modal"
+        class="bg-[#0b0f17] rounded-3xl p-0 shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/[0.08] max-w-2xl w-[90%] md:w-full backdrop:bg-black/80 backdrop:backdrop-blur-md"
+      >
+        <div class="relative overflow-hidden flex flex-col h-full max-h-[90vh] text-white">
+          <!-- Modal Header -->
+          <div class="px-6 py-4 border-b border-white/[0.05] flex items-center justify-between bg-[#111723]">
+            <div>
+              <span id="modal-issuer" class="text-xs font-bold font-mono text-gray-500 uppercase tracking-wider">ISSUER</span>
+              <h3 id="modal-title" class="text-lg font-bold text-white leading-tight mt-0.5">Title</h3>
+            </div>
+            <button
+              id="close-modal-btn"
+              class="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-full transition-all duration-200"
+              aria-label="Close modal"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Modal Body (Scrollable content) -->
+          <div class="p-6 overflow-y-auto space-y-6 bg-[#080b11]">
+            <!-- Image Area -->
+            <div class="w-full bg-black/40 rounded-2xl border border-white/[0.05] overflow-hidden flex items-center justify-center min-h-[300px]">
+              <!-- Real Image (hidden if not set) -->
+              <img id="modal-image" src="" alt="Certificate" class="w-full h-auto object-contain hidden" />
+
+              <!-- Premium Certificate SVG Placeholder -->
+              <!-- Rendered when no real image is specified in config -->
+              <div id="modal-placeholder" class="w-full flex flex-col items-center justify-center p-8 text-center space-y-4 font-serif">
+                <!-- Certificate border design -->
+                <div class="border-4 border-double border-amber-500/20 p-6 w-full rounded-xl bg-amber-500/[0.02] flex flex-col items-center relative">
+                  <!-- Golden Seal SVG -->
+                  <div class="text-amber-500 mb-2">
+                    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M6.267 3.455a.75.75 0 00-.708-.523H4.5a2 2 0 00-2 2v1.059a.75.75 0 00.523.708L3.5 7.5v6.25a.75.75 0 00.38.656l2.5 1.458A.75.75 0 007.5 15.2v-1.45l2.25 1.312a.75.75 0 00.75 0l2.25-1.312V15.2a.75.75 0 001.12.656l2.5-1.458a.75.75 0 00.38-.656V7.5l.477-.806a.75.75 0 00.523-.708V4.932a2 2 0 00-2-2h-1.059a.75.75 0 00-.708.523L13.5 4.5l-3.5-2-3.5 2-.233-.545zM8 8a2 2 0 114 0 2 2 0 01-4 0z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  
+                  <span class="text-xs uppercase tracking-widest text-amber-500 font-sans font-bold">Certificate of Completion</span>
+                  <h4 class="text-2xl font-bold text-white mt-2">Taksh Lade</h4>
+                  <div class="w-24 h-0.5 bg-amber-500/40 my-3"></div>
+                  <p class="text-xs text-gray-400 max-w-sm font-sans italic leading-relaxed">
+                    This document verifies the successful achievement and completion of all requirements for this professional credential.
+                  </p>
+                  
+                  <!-- Certificate bottom indicators -->
+                  <div class="flex justify-between w-full mt-6 text-[10px] font-sans text-gray-500 px-4">
+                    <div class="text-left">
+                      <p class="border-t border-white/[0.05] pt-1 font-bold">VERIFIED RECIPIENT</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="border-t border-white/[0.05] pt-1 font-bold">DATE: <span id="modal-date-placeholder">2024</span></p>
+                    </div>
+                  </div>
+                </div>
+                <p class="text-xs text-gray-400 font-sans italic">
+                  * Image placeholder. Add your actual certificate image/PDF in <code class="bg-white/10 px-1 py-0.5 rounded text-gray-300 font-mono">src/config.ts</code>
+                </p>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="space-y-2">
+              <h4 class="text-sm font-bold font-mono text-gray-500 uppercase tracking-wider">Credential Details</h4>
+              <p id="modal-description" class="text-base text-gray-350 leading-relaxed">
+                Description goes here...
+              </p>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
+  )
+}
+
+<script>
+  // Client-side interactions for managing the certification lightbox modal
+  const openButtons = document.querySelectorAll(".view-cert-btn");
+  const modal = document.getElementById("cert-modal") as HTMLDialogElement | null;
+  const modalTitle = document.getElementById("modal-title");
+  const modalIssuer = document.getElementById("modal-issuer");
+  const modalDescription = document.getElementById("modal-description");
+  const modalImage = document.getElementById("modal-image") as HTMLImageElement | null;
+  const modalPlaceholder = document.getElementById("modal-placeholder");
+  const modalDatePlaceholder = document.getElementById("modal-date-placeholder");
+  const closeModalBtn = document.getElementById("close-modal-btn");
+
+  if (modal) {
+    openButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const title = btn.getAttribute("data-title") || "";
+        const issuer = btn.getAttribute("data-issuer") || "";
+        const date = btn.getAttribute("data-date") || "";
+        const desc = btn.getAttribute("data-desc") || "";
+        const img = btn.getAttribute("data-img") || "";
+
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalIssuer) modalIssuer.textContent = issuer;
+        if (modalDescription) modalDescription.textContent = desc;
+        if (modalDatePlaceholder) modalDatePlaceholder.textContent = date;
+
+        if (img && img !== "") {
+          if (modalImage) {
+            modalImage.src = img;
+            modalImage.classList.remove("hidden");
+          }
+          if (modalPlaceholder) modalPlaceholder.classList.add("hidden");
+        } else {
+          if (modalImage) {
+            modalImage.src = "";
+            modalImage.classList.add("hidden");
+          }
+          if (modalPlaceholder) modalPlaceholder.classList.remove("hidden");
+        }
+
+        modal.showModal();
+      });
+    });
+
+    closeModalBtn?.addEventListener("click", () => {
+      modal.close();
+    });
+
+    // Close modal when clicking on the overlay backdrop
+    modal.addEventListener("click", (e) => {
+      const dialogDimensions = modal.getBoundingClientRect();
+      if (
+        e.clientX < dialogDimensions.left ||
+        e.clientX > dialogDimensions.right ||
+        e.clientY < dialogDimensions.top ||
+        e.clientY > dialogDimensions.bottom
+      ) {
+        modal.close();
+      }
+    });
+  }
+</script>

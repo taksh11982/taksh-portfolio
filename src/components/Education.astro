@@ -1,0 +1,66 @@
+---
+import { siteConfig } from "../config";
+const hasEducation = siteConfig.education && siteConfig.education.length > 0;
+---
+
+{
+  hasEducation && (
+    <section id="education" class="p-8 sm:p-12 md:p-16 lg:p-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto">
+        <!-- Stacked Centered Title -->
+        <div class="flex flex-col items-center text-center mb-16 reveal">
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+            Education
+          </h2>
+          <div
+            class="w-[80px] h-[4px] mt-4 rounded-full"
+            style={`background-color: ${siteConfig.accentColor}`}
+          />
+        </div>
+
+        <!-- Full-Width Education Cards Stacked Below -->
+        <div class="space-y-8">
+          {siteConfig.education.map((edu, index) => (
+            <div class={`group/card relative reveal delay-${(index % 4) * 100 + 100}`}>
+              <!-- Glowing accent background blur on hover -->
+              <div 
+                class="absolute -inset-px rounded-xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 pointer-events-none -z-10 blur-xl"
+                style={`background: radial-gradient(circle at 10% 10%, ${siteConfig.accentColor}10, transparent 65%)`}
+              />
+              <div class="bg-white/[0.02] backdrop-blur-md rounded-xl shadow-sm border border-white/[0.08] p-4 sm:p-5 md:p-6 overflow-hidden transition-all duration-300 hover:bg-white/[0.05] hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] hover:border-white/[0.18] hover:-translate-y-1">
+                <div class="shimmer-overlay" />
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white group-hover/card:text-[var(--accent-color)] transition-colors" style={`--accent-color: ${siteConfig.accentColor}`}>
+                      {edu.degree}
+                    </h3>
+                    <p
+                      class="text-base sm:text-lg font-semibold animate-pulse-slow"
+                      style={`color: ${siteConfig.accentColor}`}
+                    >
+                      {edu.school}
+                    </p>
+                  </div>
+                  <span class="text-xs sm:text-sm font-semibold text-gray-500 mt-2 sm:mt-0 font-mono">
+                    {edu.dateRange}
+                  </span>
+                </div>
+
+                <ul class="space-y-2">
+                  {edu.achievements.map((achievement) => (
+                    <li class="flex items-start">
+                      <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-600 mt-2 mr-3 flex-shrink-0" />
+                      <span class="text-sm sm:text-base text-gray-400 leading-relaxed font-semibold">
+                        {achievement}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

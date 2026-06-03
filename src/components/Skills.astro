@@ -1,0 +1,141 @@
+---
+import { siteConfig } from "../config";
+
+// We duplicate the list to ensure a seamless looping effect for the infinite marquee
+const skillsList = [...siteConfig.skills, ...siteConfig.skills, ...siteConfig.skills, ...siteConfig.skills];
+
+// Mapping of skills to custom tech gradient borders/colors for high aesthetic look
+const skillThemes: Record<string, { bg: string; text: string; border: string; glow: string }> = {
+  Javascript: {
+    bg: "rgba(247, 223, 30, 0.05)",
+    text: "#eab308",
+    border: "rgba(247, 223, 30, 0.3)",
+    glow: "rgba(247, 223, 30, 0.15)",
+  },
+  React: {
+    bg: "rgba(97, 218, 251, 0.05)",
+    text: "#06b6d4",
+    border: "rgba(97, 218, 251, 0.3)",
+    glow: "rgba(97, 218, 251, 0.15)",
+  },
+  "Node.js": {
+    bg: "rgba(131, 205, 41, 0.05)",
+    text: "#22c55e",
+    border: "rgba(131, 205, 41, 0.3)",
+    glow: "rgba(131, 205, 41, 0.15)",
+  },
+  Python: {
+    bg: "rgba(55, 115, 165, 0.05)",
+    text: "#3b82f6",
+    border: "rgba(55, 115, 165, 0.3)",
+    glow: "rgba(55, 115, 165, 0.15)",
+  },
+  AWS: {
+    bg: "rgba(255, 153, 0, 0.05)",
+    text: "#f97316",
+    border: "rgba(255, 153, 0, 0.3)",
+    glow: "rgba(255, 153, 0, 0.15)",
+  },
+  Docker: {
+    bg: "rgba(36, 150, 237, 0.05)",
+    text: "#0ea5e9",
+    border: "rgba(36, 150, 237, 0.3)",
+    glow: "rgba(36, 150, 237, 0.15)",
+  },
+};
+
+const defaultTheme = {
+  bg: "rgba(156, 163, 175, 0.05)",
+  text: "#4b5563",
+  border: "rgba(156, 163, 175, 0.2)",
+  glow: "rgba(156, 163, 175, 0.05)",
+};
+---
+
+<section id="skills" class="p-8 sm:p-12 md:p-16 lg:p-24 bg-[#0a0d16]/40 border-t border-b border-white/[0.04] overflow-hidden">
+  <div class="max-w-6xl mx-auto">
+    <!-- Stacked Centered Title -->
+    <div class="flex flex-col items-center text-center mb-12">
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+        Skills
+      </h2>
+      <div
+        class="w-[80px] h-[4px] mt-4 rounded-full"
+        style={`background-color: ${siteConfig.accentColor}`}
+      />
+      <p class="text-sm sm:text-base text-gray-400 mt-4 max-w-md leading-relaxed">
+        A dynamic showcase of the technologies, languages, and tools I use to bring ideas to life.
+      </p>
+    </div>
+
+    <!-- Full-Width Marquee Below -->
+    <div class="relative w-full">
+      <!-- Fade masks on left & right for blending visual edge -->
+      <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#080b11] via-[#080b11]/50 to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#080b11] via-[#080b11]/50 to-transparent z-10 pointer-events-none"></div>
+
+        <div class="marquee-wrapper py-6">
+          <div class="marquee-track">
+            {
+              skillsList.map((skill) => {
+                const theme = skillThemes[skill] || defaultTheme;
+                return (
+                  <div
+                    class="skill-card flex items-center gap-3 px-6 py-4 rounded-xl border font-mono font-semibold text-lg md:text-xl transition-all duration-300 select-none cursor-pointer"
+                    style={{
+                      backgroundColor: theme.bg,
+                      color: theme.text,
+                      borderColor: theme.border,
+                      "--glow-color": theme.glow,
+                    }}
+                  >
+                    <span>{skill}</span>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<style>
+  .marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    animation: scroll 35s linear infinite;
+  }
+
+  /* Pause marquee when hovered so user can inspect details */
+  .marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .skill-card {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  }
+
+  .skill-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px var(--glow-color), 0 0 15px 1px var(--glow-color);
+    background-color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      /* Scroll exactly half the width (which represents duplicated arrays) for infinite loop */
+      transform: translateX(-50%);
+    }
+  }
+</style>
