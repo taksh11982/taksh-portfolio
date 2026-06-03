@@ -9,7 +9,39 @@ html {
 body {
   font-family: 'IBM Plex Mono', monospace;
   overflow-x: hidden;
-  background-attachment: fixed;
+  background-attachment: scroll;
+}
+
+@media (max-width: 767px) {
+  .animate-drift-1,
+  .animate-drift-2,
+  .animate-float-1,
+  .animate-float-2,
+  .animate-float-3 {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .animate-drift-1,
+  .animate-drift-2,
+  .animate-float-1,
+  .animate-float-2,
+  .animate-float-3,
+  .animate-fade-in,
+  .animation-delay-200,
+  .animation-delay-400,
+  .animation-delay-600 {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Scrollbar styling */

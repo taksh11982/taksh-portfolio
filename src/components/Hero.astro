@@ -106,11 +106,11 @@ import { siteConfig } from "../config";
         <div class="relative group/photo">
           <!-- Animated glowing ambient circles behind the photo -->
           <div 
-            class="absolute -inset-2.5 rounded-full opacity-30 blur-2xl animate-pulse"
+            class="absolute -inset-2 rounded-full opacity-20 blur-xl"
             style={`background: radial-gradient(circle, ${siteConfig.accentColor} 0%, transparent 70%)`}
           />
           <div 
-            class="absolute -inset-1 rounded-full opacity-50 group-hover/photo:opacity-100 transition-opacity duration-500 blur-sm"
+            class="absolute -inset-1 rounded-full opacity-35 group-hover/photo:opacity-75 transition-opacity duration-500 blur-md"
             style={`background: linear-gradient(to right, ${siteConfig.accentColor}, #818cf8, ${siteConfig.accentColor})`}
           />
           <!-- Profile photo container -->
@@ -126,7 +126,7 @@ import { siteConfig } from "../config";
     </div>
   </div>
   <div
-    class="absolute bottom-8 left-1/2 -translate-x-1/2 px-4 py-3 sm:px-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 bg-white/[0.02] backdrop-blur-md border border-white/[0.08] rounded-3xl shadow-2xl text-gray-300 animate-fade-in animation-delay-600 z-30 hover:border-white/[0.15] transition-all duration-300 max-w-[calc(100vw-2rem)]"
+    class="relative mx-auto mt-10 w-full max-w-[calc(100vw-2rem)] px-4 py-3 sm:px-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 bg-white/[0.02] backdrop-blur-md border border-white/[0.08] rounded-3xl shadow-2xl text-gray-300 animate-fade-in animation-delay-600 z-30 hover:border-white/[0.15] transition-all duration-300 md:absolute md:bottom-8 md:left-1/2 md:mt-0 md:-translate-x-1/2 md:max-w-none"
   >
     {
       siteConfig.social?.email && (
